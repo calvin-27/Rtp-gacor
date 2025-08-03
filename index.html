@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RTP Slot Terminal</title>
+  <style>
+    body {
+      background-color: black;
+      color: #00ff00;
+      font-family: monospace;
+      padding: 20px;
+    }
+    #terminal {
+      white-space: pre-wrap;
+      background-color: #000000;
+      border: 1px solid #00ff00;
+      padding: 15px;
+      height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 0 10px #00ff00;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="color:#00ff00">RTP Slot - Mode Terminal</h1>
+  <p style="color:#00ff00; font-size: 12px; margin-top: -10px; text-align: left;">
+    Dibuat oleh: <strong>KEN</strong>
+  </p>
+  <div id="terminal"></div>
+
+  <script>
+    const terminal = document.getElementById("terminal");
+    const games = [
+  "Gates of Olympus", "Starlight Princess", "Sweet Bonanza",
+  "Sugar Rush", "Mahjong Ways", "Wild West Gold",
+  "Great Rhino", "Bonanza Gold", "Aztec Gems",
+  "Joker's Jewels", "Fruit Party", "Buffalo King Megaways",
+  "Release the Kraken", "The Dog House", "John Hunter and the Tomb of the Scarab Queen",
+  "Hot Fiesta", "Big Bass Bonanza", "5 Lions Megaways",
+  "Power of Thor Megaways", "Floating Dragon", "Madame Destiny Megaways",
+  "Mighty Kong", "Wolf Gold", "Triple Jokers",
+  "Christmas Carol Megaways", "Pirate Gold", "Queen of Atlantis"
+];
+
+    const providers = ["Pragmatic Play", "PG Soft", "Habanero", "Microgaming"];
+
+    const notes = [
+      "🔥 Bebas Spin Hari Ini!",
+      "⚠️ Sedang Banyak Bonus!",
+      "💎 Jackpot Sering Keluar!",
+      "🎁 Banyak Scatter Muncul!",
+      "📉 RTP Stabil, Waspada",
+      "🔒 Masih Kaku, Hati-hati!",
+      "🎲 Mode Gacor Terselubung"
+    ];
+
+    function getRandomRTP() {
+      return (Math.random() * (98 - 88) + 88).toFixed(2);
+    }
+
+    function getRandomTrend() {
+      return Math.random() > 0.5 ? "Naik" : "Turun";
+    }
+
+    function getRandomNote() {
+      return notes[Math.floor(Math.random() * notes.length)];
+    }
+
+    function logToTerminal(text) {
+      terminal.innerHTML += text + "\n";
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    function simulateScan() {
+      terminal.innerHTML = "";
+      const now = new Date().toLocaleTimeString("id-ID");
+      logToTerminal(`[${now}] 🚀 Memulai pemindaian RTP slot...\n`);
+
+      let delay = 1000;
+      games.forEach((game, index) => {
+        setTimeout(() => {
+          const rtp = getRandomRTP();
+          const trend = getRandomTrend();
+          const note = getRandomNote();
+          const provider = providers[Math.floor(Math.random() * providers.length)];
+          const time = new Date().toLocaleTimeString("id-ID");
+          logToTerminal(`[${time}] 🎰 ${game} | Provider: ${provider}`);
+          logToTerminal(`        RTP: ${rtp}% | Status: ${trend === 'Naik' ? '🟢 Naik' : '🔴 Turun'}`);
+          logToTerminal(`        Keterangan: ${note}\n`);
+        }, delay * (index + 1));
+      });
+
+      // Schedule refresh every 30s
+      setTimeout(simulateScan, (games.length + 1) * delay + 5000);
+    }
+
+    simulateScan();
+  </script>
+  <p style="color: #00ff00; margin-top: 20px; text-align: center;">
+    Dibuat oleh: <strong>KEN</strong>
+  </p>
+</body>
+</html>
